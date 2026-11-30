@@ -1,7 +1,10 @@
+import { useLocation, useNavigate } from 'react-router-dom';
 import { categoryNames } from '../data/sample';
 import { formatPrice } from '../utils/format';
 
 function ProductRow({ product, onDelete, categoryMap }) {
+  const navigate = useNavigate();
+  const location = useLocation();
   const isActive = product.status === 'active';
   const categoryLabel =
     categoryMap?.[product.category] ?? categoryNames[product.category] ?? product.category;
@@ -24,7 +27,7 @@ function ProductRow({ product, onDelete, categoryMap }) {
           data-testid="product-status"
           className={isActive ? 'badge badge-active' : 'badge badge-inactive'}
         >
-          {isActive ? 'Đang bày bán bán' : 'Tạm ngưng bán'}
+          {isActive ? 'Đang bày bán' : 'Tạm ngưng bán'}
         </span>
       </td>
       <td data-label="Thao tác">
@@ -33,6 +36,7 @@ function ProductRow({ product, onDelete, categoryMap }) {
             type="button"
             className="btn"
             data-testid="edit-button"
+            onClick={() => navigate({ pathname: `/products/${product.id}/edit`, search: location.search })}
           >
             Sửa
           </button>
@@ -40,7 +44,7 @@ function ProductRow({ product, onDelete, categoryMap }) {
             type="button"
             className="btn btn-danger-outline"
             data-testid="delete-button"
-            onClick={() => onDelete?.(product)}
+            onClick={() => onDelete(product)}
           >
             Xoá
           </button>
@@ -51,4 +55,3 @@ function ProductRow({ product, onDelete, categoryMap }) {
 }
 
 export default ProductRow;
-

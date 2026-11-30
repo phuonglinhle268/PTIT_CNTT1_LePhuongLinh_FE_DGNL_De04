@@ -1,31 +1,35 @@
-// HOAN_THIEN: dựng bố cục trang và khai báo các route theo đề (Mục 4.1, 4.2, 4.3).
-// Xoá đoạn return bên dưới khi bắt đầu làm bài.
-
-
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { ToastProvider } from './context/ToastContext';
 import ProductListPage from './pages/ProductListPage';
+import NewProductPage from './pages/NewProductPage';
+import EditProductPage from './pages/EditProductPage';
 import './App.css';
 
-function Layout(){
+function Layout() {
   return (
     <>
       <header className="app-header">HomeChef Admin</header>
       <main className="app-main">
-        <Outlet/>
+        <Outlet />
       </main>
     </>
   );
 }
 
-function App(){
+function App() {
   return (
-    <Routes>
-      <Route element={<Layout/>}>
-        <Route index element={<Navigate to="/products" replace />} />
-        <Route path="products" element={<ProductListPage />} />
-        <Route path="*" element={<Navigate to="/products" replace />} />
-      </Route>
-    </Routes>
+    <ToastProvider>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Navigate to="/products" replace />} />
+          <Route path="products" element={<ProductListPage />}>
+            <Route path="new" element={<NewProductPage />} />
+            <Route path=":id/edit" element={<EditProductPage />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/products" replace />} />
+        </Route>
+      </Routes>
+    </ToastProvider>
   );
 }
 
